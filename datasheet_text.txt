@@ -1,0 +1,471 @@
+
+========== PAGE 1 ==========
+Datasheet for the ASOS Digital Experiments Dataset
+ˆ
+C.H.BryanLiu(cid:63)† AngeloCardoso† PaulCouturier(cid:63) EmmaJ.McCoy(cid:63)
+(cid:63)ImperialCollegeLondon&†ASOS.com,UK
+Oct2021(Version1)
+This document describes the motivation, compo- datasets, is part funded by the EPSRC Centre for
+sition, collection process, recommended uses, etc. DoctoralTraininginModernStatisticsandStatistical
+of the ASOS Digital Experiments Dataset, a pub- Machine Learning at Imperial College London and
+lic dataset that supports the end-to-end design and UniversityofOxford(StatML.IO)andASOS.com.
+running of Online Controlled Experiments (OCEs)
+with adaptive stopping. The document is based on Anyothercomments?
+No.
+“DatasheetsforDatasets”byGebruetal. (2018).
+Thedatasetisreleasedinconjunctionwiththepaper
+Composition
+”DatasetsforOnlineControlledExperiments”byLiu
+etal. (2021).
+Whatdotheinstancesthatcomprisethedataset
+represent (e.g., documents, photos, people,
+Motivation
+countries)? Are there multiple types of instances
+(e.g., movies, users, and ratings; people and inter-
+Forwhatpurposewasthedatasetcreated? Was
+actions between them; nodes and edges)? Please
+there a specific task in mind? Was there a specific
+provideadescription.
+gap that needed to be filled? Please provide a de-
+The dataset contains one relational table, with each
+scription.
+row containing a set of business performance mea-
+The dataset is released to address the gap in pub-
+surements for a particular experiment, treatment,
+liclyavailableOnlineControlledExperiment(OCE)
+anddecisionmetric, coveringaspecifictimeperiod
+datasetthatcansupportresearchontheend-to-end
+of the said experiment. Please refer to the schema
+designandrunningofOCEswithadaptivestopping.
+hostedontheWikipageontheOSFprojectforfur-
+Foradetailedmotivationoftheproblem,pleaserefer
+therinformation.
+tothe“DatasetsforOnlineControlledExperiments”
+paper.
+How many instances are there in total (of each
+Who created this dataset (e.g., which team, re- type,ifappropriate)?
+There are 24,153 rows in the dataset, recording the
+searchgroup)andonbehalfofwhichentity(e.g.,
+resultsof78onlinecontrolledexperiments. Eachex-
+company,institution,organization)?
+This dataset is created by the AI & Data Science perimenthas2–5variants(includingonevariantact-
+PlatformatASOS.com,incollaborationwiththeEP- ingasthecontrol), withatotalof99treatmentsbe-
+SRC Centre for Doctoral Training in Modern Statis- ingexperimented. Fourdecisionmetrics,specificto
+ticsandStatisticalMachineLearningatImperialCol- thebusinessunitwhichrantheexperiments,arecap-
+legeLondonandUniversityofOxford(StatML.IO). turedwithadailyorbi-dailyfrequency.
+Does the dataset contain all possible instances
+Who funded the creation of the dataset? If there or is it a sample (not necessarily random) of in-
+is an associated grant, please provide the name of stances from a larger set? If the dataset is a
+thegrantorandthegrantnameandnumber. sample, then what is the larger set? Is the sample
+The dataset, as part of the wider research work representativeofthelargerset(e.g.,geographiccov-
+on surveying and building a taxonomy for OCE erage)? If so, please describe how this representa-
+
+========== PAGE 2 ==========
+DatasheetfortheASOSDigitalExperimentsDataset Liu,Cardoso,Couturier,andMcCoy
+tiveness was validated/verified. If it is not represen- Are relationships between individual instances
+tativeofthelargerset,pleasedescribewhynot(e.g., made explicit (e.g., users’ movie ratings, social
+tocoveramorediverserangeofinstances,because network links)? If so, please describe how these
+instanceswerewithheldorunavailable). relationshipsaremadeexplicit.
+The dataset records the results of experiments run The rows are linked via the experiment ID, vari-
+by a specific business unit in ASOS.com, a global antID,and(decision)metricID.TheexperimentID
+online fashion retail platform mainly targeting 20- uniquely identifies an experiment. The metric ID
+somethings based in North America, Europe, and uniquelyidentifiesametric. Thecombinationofthe
+Oceania. The experiments are run at various times experiment ID and the variant ID uniquely identi-
+overa2-yearperiod(2019to2020). Withinthesaid fies a treatment—The same variant ID can be seen
+scope the dataset contains all possible rows for all in multiple experiments and hence can not be used
+valid experiments. Rows associated to experiments toidentifyatreatment.
+thattheteamhadtoabandonduetoincorrectsetup
+Are there recommended data splits (e.g., train-
+ontheexperimentationplatformhavebeenremoved
+ing, development/validation, testing)? If so,
+astheydonotcarryanylearningvalue.
+pleaseprovideadescriptionofthesesplits,explain-
+Whatdatadoeseachinstanceconsistof? “Raw” ingtherationalebehindthem.
+N/A for the running of OCEs as it is the norm to
+data (e.g., unprocessed text or images) or fea-
+apply a statistical test to all available data. We also
+tures? Ineithercase,pleaseprovideadescription.
+Eachrowconsistsofsixentries: havenospecificdatasplitrecommendationswhenit
+comestolearningthestatisticaltesthyperparameters
+• Numberofusersinthecontrolgroup fromthedata.
+• Sample mean of the responses (under the corre-
+Arethereanyerrors,sourcesofnoise,orredun-
+sponding decision metric) from users in the con-
+danciesinthedataset? Ifso,pleaseprovideade-
+trolgroup
+scription.
+• Samplevarianceoftheresponsesfromusersinthe There are no duplicated rows in this dataset. How-
+controlgroup ever,commonpitfallsintherunningandanalysisof
+onlinecontrolledexperimentslikesampleratiomis-
+• Numberofusersinthetreatmentgroup
+match,noveltyeffectandtelemetrylossmayleadto
+• Sample mean of the responses from users in the unexpecteddatapoints. Somepossibleexamplesin-
+treatmentgroup clude:
+• Samplevarianceoftheresponsesfromusersinthe
+• The treatment mean entry for Experiment
+treatmentgroup
+‘162a38‘, Metric 1, taken 38 days since the start
+of the experiment demonstrates a spike as com-
+Please refer to the dataset schema for further infor-
+paredtothatofthecontrolmeanandtreatmentin
+mation. Allresponsesareaggregateduptothecon-
+surroundingtimepoints, whichcouldbearesult
+trol/treatment group level via the use of summary
+oftelemetryloss.
+statistics. Thedatasetdoesnotidentifyorrecordany
+individualresponsesfromusers. • The treatment mean entries for Experiment
+‘54a85a‘ are increasing faster than the control
+Istherealabelortargetassociatedwitheachin- meanentriesofthesameexperiment,indicatinga
+stance? Ifso,pleaseprovideadescription. possibleprimacyeffectinplay.
+The six entries mentioned above act as the “la-
+bel/target”foronetorunstatisticaltestson. Note we are unable to definitively tell whether the
+saidpitfallappliesasweareobservingareal-lifesys-
+Is any information missing from individual in-
+temwithoutagroundtruth. Weintentionallyleave
+stances? If so, please provide a description, ex-
+thesedatainaswebelievetheyarereflectiveofwhat
+plaining why this information is missing (e.g., be-
+an OCE practicioner will face in their day job. We
+cause it was unavailable). This does not include in-
+hope the dataset will attract methods that address
+tentionally removed information, but might include,
+theunderlyingproblem(s).
+e.g.,redactedtext.
+Asmallnumberofexperiment/treatments(5outof Isthedatasetself-contained,ordoesitlinktoor
+99treatmentsunderMetricIDs2,3,and4)aremiss- otherwise rely on external resources (e.g., web-
+ingthevarianceentriesduetoanissueincapturing sites, tweets, other datasets)? If it links to or re-
+theunderlyingdata. lies on external resources, a) are there guarantees
+Page2
+
+========== PAGE 3 ==========
+DatasheetfortheASOSDigitalExperimentsDataset Liu,Cardoso,Couturier,andMcCoy
+that they will exist, and remain constant, over time; No. It is impossible to identify an individual from
+b)arethereofficialarchivalversionsofthecomplete this data as each instance aggregates the activity of
+dataset(i.e.,includingtheexternalresourcesasthey atleastahundredthousandindividuals.
+existed at the time the dataset was created); c) are
+Does the dataset contain data that might be
+there any restrictions (e.g., licenses, fees) associ-
+considered sensitive in any way (e.g., data that
+ated with any of the external resources that might
+reveals racial or ethnic origins, sexual orien-
+apply to a future user? Please provide descriptions
+tations, religious beliefs, political opinions or
+of all external resources and any restrictions asso-
+union memberships, or locations; financial or
+ciated with them, as well as links or other access
+health data; biometric or genetic data; forms of
+points,asappropriate.
+government identification, such as social secu-
+Thedatasetisself-contained,asdesigned.
+ritynumbers; criminalhistory)? Ifso, pleasepro-
+videadescription.
+Doesthedatasetcontaindatathatmightbecon-
+No.
+sidered confidential (e.g., data that is protected
+by legal privilege or by doctor-patient confiden- Anyothercomments?
+tiality, data that includes the content of individ- No.
+uals non-public communications)? If so, please
+provideadescription.
+No. Allentriesinthetablethatareconsideredbusi- CollectionProcess
+ness sensitive have been anonymized (e.g. exper-
+iment ID) or removed (e.g. name of experiment, Howwasthedataassociatedwitheachinstance
+startdate/timeofexperiment)topreventthirdpar- acquired? Was the data directly observable (e.g.,
+tieslinkingtheentrybacktoaparticularexperiment raw text, movie ratings), reported by subjects (e.g.,
+beingdoneonthedigitalplatforms. surveyresponses),orindirectlyinferred/derivedfrom
+other data (e.g., part-of-speech tags, model-based
+Does the dataset contain data that, if viewed di- guesses for age or language)? If data was reported
+rectly,mightbeoffensive,insulting,threatening, by subjects or indirectly inferred/derived from other
+or might otherwise cause anxiety? If so, please data, was the data validated/verified? If so, please
+describewhy. describehow.
+No. The dataset is aggregated from a raw clickstream
+data, which records the browsing behavior of indi-
+Doesthedatasetrelatetopeople? Ifnot,youmay vidualusers. Therawclickstreamdataisnotreleased
+skiptheremainingquestionsinthissection. alongwiththisdataset.
+Thedatasetrecordstheresultofbusiness-sidemea-
+What mechanisms or procedures were used to
+surements. The measurements based on the activ-
+collectthedata(e.g.,hardwareapparatusorsen-
+ities of hundreds of thousands or millions of users
+sor, manual human curation, software program,
+andaggregatedoverallofthem. Thereisnonotion
+software API)? How were these mechanisms or
+ofanindividualinthedataset. Forprudence,wealso
+proceduresvalidated?
+providearesponsetothefollowingquestions.
+The aggregation is done via a series of proprietary
+dataprocessingpipelineswithinASOS.com.
+Does the dataset identify any subpopulations
+(e.g., by age, gender)? If so, please describe how
+If the dataset is a sample from a larger set,
+these subpopulations are identified and provide a
+what was the sampling strategy (e.g., determin-
+descriptionoftheirrespectivedistributionswithinthe
+istic, probabilistic with specific sampling proba-
+dataset.
+bilities)?
+No. The dataset does not identify any subpopula- Nosamplingwascarriedoutwhenaggregatingthe
+tionsbasedonprotectedcharacteristics. Thedataset numbers. This is to ensure the calculated decision
+does record the aggregated activity attained by the metricsareaccurate.
+treatment and control groups, which users are ran-
+domlyassignedinto. Whowasinvolvedinthedatacollectionprocess
+(e.g., students, crowdworkers, contractors) and
+Is it possible to identify individuals (i.e., one or how were they compensated (e.g., how much
+more natural persons), either directly or indi- werecrowdworkerspaid)?
+rectly (i.e., in combination with other data) from Thedatacollectionisdoneviadigitalplatformsbuilt
+thedataset? Ifso,pleasedescribehow. by ASOS.com and related third-parties. The plat-
+Page3
+
+========== PAGE 4 ==========
+DatasheetfortheASOSDigitalExperimentsDataset Liu,Cardoso,Couturier,andMcCoy
+formsaregeneral-purposeandnotbuiltspecifically • “Weusethedatawecollecttohelpusprovideyou
+tocreatethisdataset. withthebestservice,thebestshoppingexperience
+and to show you the latest and greatest products
+Over what timeframe was the data collected?
+andservicesthatwethinkyouwilllove.”
+Does this timeframe match the creation time-
+frame of the data associated with the instances
+Did the individuals in question consent to the
+(e.g., recent crawl of old news articles)? If not,
+collectionanduseoftheirdata? Ifso, pleasede-
+pleasedescribethetimeframeinwhichthedataas-
+scribe (or show with screenshots or other informa-
+sociatedwiththeinstanceswascreated.
+tion)howconsentwasrequestedandprovided,and
+The dataset describes results from OCEs that were
+provide a link or other access point to, or otherwise
+runinyears2019and2020. Theresultsarecleaned
+reproduce,theexactlanguagetowhichtheindividu-
+andcuratedinMay2021.
+alsconsented.
+Were any ethical review processes conducted Yes. Users have to consent to the data collection in
+(e.g., by an institutional review board)? If so, ordertobeabletousetheservice.
+please provide a description of these review pro-
+Ifconsentwasobtained,weretheconsentingin-
+cesses, including the outcomes, as well as a link
+dividuals provided with a mechanism to revoke
+or other access point to any supporting documen-
+their consent in the future or for certain uses?
+tation.
+If so, please provide a description, as well as a link
+EachOCErunwithinthebusinessunitissubjecttoa
+orotheraccesspointtothemechanism(ifappropri-
+reviewprocess, whichamongmanythings, include
+ate).
+ethicalconsiderations.
+Yes. Users are made aware of ASOS.com’s Cookies
+Doesthedatasetrelatetopeople? Ifnot,youmay Notice1 and Privacy Policy.2 The latter provides a
+skiptheremainingquestionsinthissection. mechanism for users to revoke their consent in the
+The dataset concerns business-side measurements, future / for certain use subject to the relevant Data
+yet the nature of online controlled experiments Protectionlaws.
+means the dataset is derived from the activities of
+Has an analysis of the potential impact of the
+millions of users to the digital platforms. For pru-
+datasetanditsuseondatasubjects(e.g.,adata
+dence, we will provide a response to the remaining
+protection impact analysis) been conducted? If
+questionsinthissection.
+so, please provide a description of this analysis, in-
+Did you collect the data from the individuals in cluding the outcomes, as well as a link or other ac-
+question directly, or obtain it via third parties or cesspointtoanysupportingdocumentation.
+othersources(e.g.,websites)? The Data Protection Officer at ASOS.com has re-
+The data is ultimately based upon users’ browsing viewed the dataset and its schema, and given each
+behavior,whichisrecordedondigitalplatformsbuilt measurementisreflectiveofthecollectiveactivityof
+byASOS.comandrelatedthird-parties. hundreds of thousands to millions of users, deter-
+minedtherearenodataprotectionriskfromthepub-
+Were the individuals in question notified about
+licationofthisdataset.
+thedatacollection? Ifso,pleasedescribe(orshow
+with screenshots or other information) how notice Anyothercomments?
+was provided, and provide a link or other access No.
+pointto,orotherwisereproduce,theexactlanguage
+ofthenotificationitself.
+Preprocessing/cleaning/labeling
+Yes. Usersarenotifiedofthedatacollectionpolicy1
+and privacy policy2 via a banner upon visiting the
+Was any preprocessing/cleaning/labeling of the
+website. Theprivacypolicydescribeshowtheinfor-
+data done (e.g., discretization or bucketing, to-
+mationwillbeusedunderthesection“Howweuse
+kenization, part-of-speech tagging, SIFT feature
+yourinformation”:
+extraction, removal of instances, processing of
+• “Wealsoanonymiseandaggregatepersonalinfor- missing values)? If so, please provide a descrip-
+mation(sothatitdoesnotidentifyyou)anduseit tion. Ifnot,youmayskiptheremainderoftheques-
+forpurposesincludingtestingourITsystems,re- tionsinthissection.
+search,dataanalysis,improvingoursiteandapp, Themeasurementscontainedinthisdatasetisaggre-
+anddevelopingnewproductsandservices.” gated from a raw clickstream dataset via a series of
+1https://www.asos.com/discover/marketing-terms-and-conditions/privacy-policy-cookies/
+2https://www.asos.com/privacy-policy/
+Page4
+
+========== PAGE 5 ==========
+DatasheetfortheASOSDigitalExperimentsDataset Liu,Cardoso,Couturier,andMcCoy
+proprietarydatapipelines. Somemanualdataclean- 2. Learning of correlation structure across experi-
+ingiscarriedouttoremoveinvalidexperimentsthat ments,metrics,variantsandtime
+donotcarryanylearningvalue.
+SeeSection5.1ofthe“DatasetsforOnlineControlled
+Was the “raw” data saved in addition to the pre- Experiments” paper for a more detailed discussion.
+processed/cleaned/labeleddata(e.g., tosupport
+unanticipated future uses)? If so, please provide
+Is there anything about the composition of the
+alinkorotheraccesspointtothe“raw”data.
+Therawclickstreamdatathatthisdatasetisderived dataset or the way it was collected and prepro-
+fromisproprietarytoASOS.com. Thedataisstored cessed/cleaned/labeled that might impact future
+subjecttoapplicablelawsandregulationsbutisnot uses? For example, is there anything that a future
+(andwillnotbe)publiclyavailable. usermightneedtoknowtoavoidusesthatcouldre-
+sultinunfairtreatmentofindividualsorgroups(e.g.,
+Is the software used to preprocess/clean/label stereotyping, quality of service issues) or other un-
+the instances available? If so, please provide a desirableharms(e.g., financialharms, legalrisks)If
+linkorotheraccesspoint. so, please provide a description. Is there anything
+No. The data processing pipelines that curate this
+a future user could do to mitigate these undesirable
+datasetareproprietarytoASOS.com.
+harms?
+We urge potential users of this dataset to exercise
+Anyothercomments?
+cautionwhenattemptingtogeneralizethelearnings.
+No.
+Examples of generalizing the learnings include the
+useofthisdatasetasafullperformancebenchmark
+and directly applying the value of hyperparame-
+Uses
+ter(s)obtainedwhiletrainingamodelonthisdataset
+toanotherdataset.
+Hasthedatasetbeenusedforanytasksalready?
+PleaserefertoSection5.2ofthe“DatasetsforOnline
+Ifso,pleaseprovideadescription.
+We demonstrated in the “Datasets for Online Con- ControlledExperiments”paperforadetaileddiscus-
+trolledExperiments”paperthatthedatasetcansup- siononthismatter.
+port the development in OCE methods via the fol-
+Aretheretasksforwhichthedatasetshouldnot
+lowing:
+beused? Ifso,pleaseprovideadescription.
+Thedatasetismadeavailablewiththeintenttosup-
+1. Runningofmeta-analyses
+portdevelopmentinthestatisticalmethodsrequired
+2. Designandrunningofexperimentswithadaptive
+to run OCEs. The experiment results shown in the
+stopping
+dataset is not representative of ASOS.com’s overall
+3. Acting as a quasi-benchmark for adaptive stop- businessoperations,productdevelopment,orexper-
+pingmethods imentation program operations, and no conclusion
+ofsuchshouldbedrawnfromthisdataset.
+Fordetails,pleaserefertoSection5.1ofthe“Datasets
+forOnlineControlledExperiments”paper. Anyothercomments?
+No.
+Is there a repository that links to any or all pa-
+pers or systems that use the dataset? If so,
+pleaseprovidealinkorotheraccesspoint. Distribution
+No. Although we invite individuals who have ben-
+efited from the use of this dataset to cite either the Will the dataset be distributed to third parties
+dataset or the broader work which also provides outside of the entity (e.g., company, institution,
+a survey and taxonomy on publicly available OCE organization)onbehalfofwhichthedatasetwas
+datasets. Theresultantcitationnetworkmayprovide created? Ifso,pleaseprovideadescription.
+aglimpseonthedataset’simpact. Yes. Thedatasetisopen-sourcedunderaCC-ByAt-
+tribution4.0International(CCBY4.0)License.
+What (other) tasks could the dataset be used
+Howwillthedatasetwillbedistributed(e.g., tar-
+for?
+Being both a multi-experiment and time series ball on website, API, GitHub) Does the dataset
+dataset,webelievethedatasetcanalsobeusefulfor: haveadigitalobjectidentifier(DOI)?
+The dataset can be downloaded from Open Sci-
+1. Bias(oftheestimator)detectionacrosstime;and ence Framework (OSF) via the link https://
+Page5
+
+========== PAGE 6 ==========
+DatasheetfortheASOSDigitalExperimentsDataset Liu,Cardoso,Couturier,andMcCoy
+osf.io/64jsb/. The DOI for this dataset is We commit to update the dataset in the case where
+10.17605/OSF.IO/64JSB. major error(s) in the measurements are found. We
+havenoplanstoaddnewrowsdescribingtheresult
+Whenwillthedatasetbedistributed?
+ofmorerecentexperimentsintheshortterm.
+Thedatasetiscurrentlyavailabletothepublic.
+If the dataset relates to people, are there appli-
+Willthedatasetbedistributedunderacopyright
+cable limits on the retention of the data associ-
+or other intellectual property (IP) license, and/or
+atedwiththeinstances(e.g.,wereindividualsin
+underapplicabletermsofuse(ToU)?Ifso,please
+question told that their data would be retained
+describe this license and/or ToU, and provide a link
+forafixedperiodoftimeandthendeleted)? Ifso,
+orotheraccesspointto,orotherwisereproduce,any
+please describe these limits and explain how they
+relevant licensing terms or ToU, as well as any fees
+willbeenforced.
+associatedwiththeserestrictions.
+N/A.Therowsconcernbusinessmeasurementsand
+Yes, the dataset is distributed under a CC-By Attri-
+doesnotrecordtheactivityofanindividualdirectly.
+bution4.0International(CCBY4.0)License.
+HaveanythirdpartiesimposedIP-basedorother
+restrictions on the data associated with the in- Will older versions of the dataset continue to be
+stances? If so, please describe these restrictions, supported/hosted/maintained? If so, please de-
+andprovidealinkorotheraccesspointto, orother- scribe how. If not, please describe how its obsoles-
+wisereproduce,anyrelevantlicensingterms,aswell cencewillbecommunicatedtousers.
+Wecommittosupportingolderversionsinthecase
+asanyfeesassociatedwiththeserestrictions.
+No. where we are in the position to add new instances
+corresponding to measurements arising from new
+Do any export controls or other regulatory re- experiments. Ifminorerror(s)inthemeasurements
+strictionsapplytothedatasetortoindividualin- weretobefound,wewillupdatetheexistingdataset
+stances? If so, please describe these restrictions, (i.e. newversionofthedatafileunderthesamefile
+andprovidealinkorotheraccesspointto, orother- name on OSF) and datasheet. If major error(s) in
+wisereproduce,anysupportingdocumentation. themeasurementsweretobefound,wewillrelease
+No.
+anewdataset(i.e. uploadthedatafileunderadif-
+ferent file name on OSF) and add an errata to the
+Anyothercomments?
+No. publicationassociatedwiththedataset. Theold,er-
+roneousversionwouldbediscontinued(i.e. hidden
+fromviewonOSF).
+Maintenance
+If others want to extend/augment/build
+Who will be supporting/hosting/maintaining the on/contribute to the dataset, is there a mech-
+dataset? anism for them to do so? If so, please pro-
+Theprimarycontributor,C.H.BryanLiu,willbethe vide a description. Will these contributions be
+maincontactforsupport,hosting,andmaintenance validated/verified? If so, please describe how. If
+ofthedataset. not, why not? Is there a process for communicat-
+ing/distributingthesecontributionstootherusers? If
+How can the owner/curator/manager of the
+so,pleaseprovideadescription.
+datasetbecontacted(e.g.,emailaddress)?
+Therearenomechanisms/processdevelopedforthis
+The primary contributor, C. H. Bryan Liu, can be
+purposeyet. Wewelcomesuggestionsfromanypo-
+contacted via the email address bryan.liu12 (at)
+tentialcontributors.
+imperial.ac.uk.
+Anyothercomments?
+Is there an erratum? If so, please provide a link or
+No.
+otheraccesspoint.
+No. Inthecasewhereoneisnecessary, wewillup-
+datethedatasheettoreflectthechange.
+Acknowledgment
+Willthedatasetbeupdated(e.g.,tocorrectlabel-
+ingerrors,addnewinstances,deleteinstances)? Wethanktheinternalandexternalreviewersforsug-
+Ifso,pleasedescribehowoften,bywhom,andhow gesting many improvements to the datasheet. We
+updateswillbecommunicatedtousers(e.g.,mailing alsothankChristianGarbinformakingaLATEXtem-
+list,GitHub)? plateofDatasheetforDatasetsfreelyavailable.
+Page6
+
+========== PAGE 7 ==========
+DatasheetfortheASOSDigitalExperimentsDataset Liu,Cardoso,Couturier,andMcCoy
+References Changelog
+C. H. B. Liu, Aˆ. Cardoso, P. Couturier, E. J. Mc-
+• Version 1 (2021-10-29): Initial public version fol-
+Coy (2021) Datasets for Online Controlled Experi-
+lowing the acceptance of the paper ”Datasets for
+ments. In: NeurIPS’21DatasetsandBenchmarks. URL:
+Online Controlled Experiments” into NeurIPS’21
+https://openreview.net/forum?id=79shW3z5Eaq.
+DatasetsandBenchmarks.
+T. Gebru, J. Morgenstern, B. Vecchione, J. Wort- • Version0.2(2021-09-30):Clarifiedtheprivacypol-
+man Vaughan, H. Wallach, H. Daume´ III, K. Craw- icy in force during the data collection phase and
+ford (2018) Datasheets for Datasets. arXiv Preprint the target demographics of ASOS.com following
+arXiv:1803.09010[cs.DB]. second-roundinternalreviewandexternalreview.
+• Version 0.1 (2021-09-04): Updates based on first-
+roundinternalreview.
+• Version0(2021-08-27): Initialdatasheet.
+Page7
